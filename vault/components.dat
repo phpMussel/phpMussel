@@ -1,7 +1,7 @@
 ---
 phpMussel:
  Name: "phpMussel"
- Version: "1.15.6"
+ Version: "1.15.7"
  Dependencies:
   PHP: "^5.4|^7|^8 <8.4"
   l10n/{lang}: ">=2022.269"
@@ -137,7 +137,7 @@ phpMussel:
    - "template_default.html"
    - "upload.php"
   Checksum:
-   - "298765ad1d0edae184bfbae717a5bc2e4d8429fad64fb5590d334d4058a9e703:1544"
+   - "3812f27153845ed8b2fb5185e013549d70ab740a0494941ce5eabbb7d9e12094:1213"
    - "d76d9b348ae361732dda056376872bad8ac83130c5fb94352b08411a56892436:32115"
    - "b5b836d61922652d7e3dc49d8735faa9695c4e3cd63c79138d47e082b41d6367:3832"
    - "0f9a4fad9f990695474b575f1ba124955f35059ede30a9b17cab355c6805ddab:42759"
@@ -192,7 +192,7 @@ phpMussel:
    - "fda11f80ecc42ac0e069a3ccbd997f85d4db0cf8c4da4acf0d813e0849ea5292:1349"
    - "c622ddb3233c89f18b01d2cae3ded15a7dd145bfd6a1116f034a6023c94bfb78:194228"
    - "c886bd6abc41600ec5ba4b7adb83ea0b356dd4a5287895084053810c3cc36849:120809"
-   - "74f5f10579366a6e85ca049bc0e2c7ea92ab90f271feb24af820570deeaf2f87:232607"
+   - "5fd0ded76fd6872357d2569cd2d59100d96fc3b4a259531528ef76d169a3a440:232590"
    - "6ec0057593f128e583888a688b08aa14dac96b9a1fd4b61df1a44d1f5b17257b:7575"
    - "a7cc0c8e1bc173269581b3094408d8eed4089d122100e90437f570ccd59eecb8:1659"
    - "94d43f61451420d98f1eff12d78ef3ff045ba4c750d6c9309ee6302357cb7bae:4489"
@@ -298,7 +298,7 @@ l10n/es:
 l10n/fr:
  Name: "L10N: Français"
  Extended Description: "Linguistiques données en Français"
- Version: "2023.51.0"
+ Version: "2026.332.0"
  Dependencies:
   phpMussel Core: "^1.8"
  Remote: "https://raw.githubusercontent.com/phpMussel/phpMussel/v1/vault/components.dat"
@@ -311,7 +311,7 @@ l10n/fr:
    - "lang/lang.fr.fe.yaml"
    - "lang/lang.fr.yaml"
   Checksum:
-   - "433881f7318ef33f8ade4018846e6cc715aa1384550e9336b2b6eb2313165884:59281"
+   - "7d1057ba1e1f916694accaed9f55f00b03966813032ac8c52da915a11230cd5e:59281"
    - "7090d0e1b640b80994e874afa9369ac5c33aa9b8e2179119d23b4774169ebd0d:7632"
  Reannotate: "components.dat"
 l10n/hi:
