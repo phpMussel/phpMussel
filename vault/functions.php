@@ -8,7 +8,7 @@
  * License: GNU/GPLv2
  * @see LICENSE.txt
  *
- * This file: Functions file (last modified: 2024.11.06).
+ * This file: Functions file (last modified: 2026.11.29).
  */
 
 /** Instantiate YAML object for accessing data reconstruction and processing various YAML files. */
@@ -3353,6 +3353,7 @@ $phpMussel['FetchExt'] = function (string $OriginalFilename): array {
     }
     $xt = strtolower(substr($OriginalFilename, ($decPos + 1)));
     $xts = substr($xt, 0, 3) . '*';
+    $gzxts = $gzxt = '-';
     if (strtolower(substr($OriginalFilename, -3)) === '.gz') {
         $OriginalFilenameNoGZ = substr($OriginalFilename, 0, ($OriginalFilenameLen - 3));
         $decPosNoGZ = strrpos($OriginalFilenameNoGZ, '.');
@@ -3360,8 +3361,6 @@ $phpMussel['FetchExt'] = function (string $OriginalFilename): array {
             $gzxt = strtolower(substr($OriginalFilenameNoGZ, ($decPosNoGZ + 1)));
             $gzxts = substr($gzxt, 0, 3) . '*';
         }
-    } else {
-        $gzxts = $gzxt = '-';
     }
     return [$xt, $xts, $gzxt, $gzxts];
 };

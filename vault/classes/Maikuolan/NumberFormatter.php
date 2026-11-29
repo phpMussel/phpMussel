@@ -1,6 +1,6 @@
 <?php
 /**
- * Number formatter (last modified: 2024.06.26).
+ * Number formatter (last modified: 2026.03.17).
  *
  * This file is a part of the "common classes package", utilised by a number of
  * packages and projects, including CIDRAM and phpMussel.
@@ -62,194 +62,62 @@ class NumberFormatter extends CommonAbstract
     /**
      * @var array Conversion set for Eastern Arabic numerals.
      */
-    private $Eastern = [
-        '0' => '٠',
-        '1' => '١',
-        '2' => '٢',
-        '3' => '٣',
-        '4' => '٤',
-        '5' => '٥',
-        '6' => '٦',
-        '7' => '٧',
-        '8' => '٨',
-        '9' => '٩'
-    ];
+    private $Eastern = ['0' => '٠', '1' => '١', '2' => '٢', '3' => '٣', '4' => '٤', '5' => '٥', '6' => '٦', '7' => '٧', '8' => '٨', '9' => '٩'];
 
     /**
      * @var array Conversion set for Persian/Urdu numerals (Eastern Arabic variant).
      */
-    private $Persian = [
-        '0' => '۰',
-        '1' => '۱',
-        '2' => '۲',
-        '3' => '۳',
-        '4' => '۴',
-        '5' => '۵',
-        '6' => '۶',
-        '7' => '۷',
-        '8' => '۸',
-        '9' => '۹'
-    ];
+    private $Persian = ['0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹'];
 
     /**
      * @var array Conversion set for Nagari/Bengali/Bangla numerals.
      */
-    private $Nagari = [
-        '0' => '০',
-        '1' => '১',
-        '2' => '২',
-        '3' => '৩',
-        '4' => '৪',
-        '5' => '৫',
-        '6' => '৬',
-        '7' => '৭',
-        '8' => '৮',
-        '9' => '৯'
-    ];
+    private $Nagari = ['0' => '০', '1' => '১', '2' => '২', '3' => '৩', '4' => '৪', '5' => '৫', '6' => '৬', '7' => '৭', '8' => '৮', '9' => '৯'];
 
     /**
      * @var array Conversion set for Devanagari numerals (used by Hindi, Marathi, etc).
      */
-    private $Devanagari = [
-        '0' => '०',
-        '1' => '१',
-        '2' => '२',
-        '3' => '३',
-        '4' => '४',
-        '5' => '५',
-        '6' => '६',
-        '7' => '७',
-        '8' => '८',
-        '9' => '९'
-    ];
+    private $Devanagari = ['0' => '०', '1' => '१', '2' => '२', '3' => '३', '4' => '४', '5' => '५', '6' => '६', '7' => '७', '8' => '८', '9' => '९'];
 
     /**
      * @var array Conversion set for Gujarati numerals.
      */
-    private $Gujarati = [
-        '0' => '૦',
-        '1' => '૧',
-        '2' => '૨',
-        '3' => '૩',
-        '4' => '૪',
-        '5' => '૫',
-        '6' => '૬',
-        '7' => '૭',
-        '8' => '૮',
-        '9' => '૯'
-    ];
+    private $Gujarati = ['0' => '૦', '1' => '૧', '2' => '૨', '3' => '૩', '4' => '૪', '5' => '૫', '6' => '૬', '7' => '૭', '8' => '૮', '9' => '૯'];
 
     /**
      * @var array Conversion set for Gurmukhi/Punjabi numerals.
      */
-    private $Gurmukhi = [
-        '0' => '੦',
-        '1' => '੧',
-        '2' => '੨',
-        '3' => '੩',
-        '4' => '੪',
-        '5' => '੫',
-        '6' => '੬',
-        '7' => '੭',
-        '8' => '੮',
-        '9' => '੯'
-    ];
+    private $Gurmukhi = ['0' => '੦', '1' => '੧', '2' => '੨', '3' => '੩', '4' => '੪', '5' => '੫', '6' => '੬', '7' => '੭', '8' => '੮', '9' => '੯'];
 
     /**
      * @var array Conversion set for Kannada numerals.
      */
-    private $Kannada = [
-        '0' => '೦',
-        '1' => '೧',
-        '2' => '೨',
-        '3' => '೩',
-        '4' => '೪',
-        '5' => '೫',
-        '6' => '೬',
-        '7' => '೭',
-        '8' => '೮',
-        '9' => '೯'
-    ];
+    private $Kannada = ['0' => '೦', '1' => '೧', '2' => '೨', '3' => '೩', '4' => '೪', '5' => '೫', '6' => '೬', '7' => '೭', '8' => '೮', '9' => '೯'];
 
     /**
      * @var array Conversion set for Telugu numerals.
      */
-    private $Telugu = [
-        '0' => '౦',
-        '1' => '౧',
-        '2' => '౨',
-        '3' => '౩',
-        '4' => '౪',
-        '5' => '౫',
-        '6' => '౬',
-        '7' => '౭',
-        '8' => '౮',
-        '9' => '౯'
-    ];
+    private $Telugu = ['0' => '౦', '1' => '౧', '2' => '౨', '3' => '౩', '4' => '౪', '5' => '౫', '6' => '౬', '7' => '౭', '8' => '౮', '9' => '౯'];
 
     /**
      * @var array Conversion set for Burmese numerals.
      */
-    private $Burmese = [
-        '0' => '၀',
-        '1' => '၁',
-        '2' => '၂',
-        '3' => '၃',
-        '4' => '၄',
-        '5' => '၅',
-        '6' => '၆',
-        '7' => '၇',
-        '8' => '၈',
-        '9' => '၉'
-    ];
+    private $Burmese = ['0' => '၀', '1' => '၁', '2' => '၂', '3' => '၃', '4' => '၄', '5' => '၅', '6' => '၆', '7' => '၇', '8' => '၈', '9' => '၉'];
 
     /**
      * @var array Conversion set for Khmer numerals.
      */
-    private $Khmer = [
-        '0' => '០',
-        '1' => '១',
-        '2' => '២',
-        '3' => '៣',
-        '4' => '៤',
-        '5' => '៥',
-        '6' => '៦',
-        '7' => '៧',
-        '8' => '៨',
-        '9' => '៩'
-    ];
+    private $Khmer = ['0' => '០', '1' => '១', '2' => '២', '3' => '៣', '4' => '៤', '5' => '៥', '6' => '៦', '7' => '៧', '8' => '៨', '9' => '៩'];
 
     /**
      * @var array Conversion set for Thai numerals.
      */
-    private $Thai = [
-        '0' => '๐',
-        '1' => '๑',
-        '2' => '๒',
-        '3' => '๓',
-        '4' => '๔',
-        '5' => '๕',
-        '6' => '๖',
-        '7' => '๗',
-        '8' => '๘',
-        '9' => '๙'
-    ];
+    private $Thai = ['0' => '๐', '1' => '๑', '2' => '๒', '3' => '๓', '4' => '๔', '5' => '๕', '6' => '๖', '7' => '๗', '8' => '๘', '9' => '๙'];
 
     /**
      * @var array Conversion set for Lao numerals.
      */
-    private $Lao = [
-        '0' => '໐',
-        '1' => '໑',
-        '2' => '໒',
-        '3' => '໓',
-        '4' => '໔',
-        '5' => '໕',
-        '6' => '໖',
-        '7' => '໗',
-        '8' => '໘',
-        '9' => '໙'
-    ];
+    private $Lao = ['0' => '໐', '1' => '໑', '2' => '໒', '3' => '໓', '4' => '໔', '5' => '໕', '6' => '໖', '7' => '໗', '8' => '໘', '9' => '໙'];
 
     /**
      * @var array Conversion set for Mayan numerals (unlikely to ever be
@@ -283,8 +151,11 @@ class NumberFormatter extends CommonAbstract
      * @var array Conversion set for Japanese numerals.
      */
     private $Japanese = [
+        'UpperLimit' => 1.0E+24,
+        'LowerLimit' => 1.0E-11,
         '+0' => '',
         '-+0' => '',
+        '-1' => '一',
         '1' => '',
         '2' => '二',
         '3' => '三',
@@ -335,6 +206,8 @@ class NumberFormatter extends CommonAbstract
      */
     private $Tamil = [
         '.' => true,
+        'UpperLimit' => 1.0E+24,
+        'LowerLimit' => 1,
         '+0' => '',
         '1' => '',
         '2' => '௨',
@@ -374,24 +247,15 @@ class NumberFormatter extends CommonAbstract
     /**
      * @var array Conversion set for Javanese numerals.
      */
-    private $Javanese = [
-        '0' => '꧐',
-        '1' => '꧑',
-        '2' => '꧒',
-        '3' => '꧓',
-        '4' => '꧔',
-        '5' => '꧕',
-        '6' => '꧖',
-        '7' => '꧗',
-        '8' => '꧘',
-        '9' => '꧙'
-    ];
+    private $Javanese = ['0' => '꧐', '1' => '꧑', '2' => '꧒', '3' => '꧓', '4' => '꧔', '5' => '꧕', '6' => '꧖', '7' => '꧗', '8' => '꧘', '9' => '꧙'];
 
     /**
      * @var array Conversion set for Roman numerals (modern standard form with vinculum).
      */
     private $Roman = [
         '.' => true,
+        'UpperLimit' => 3999999,
+        'LowerLimit' => 1,
         '0' => '',
         '1' => '',
         '2' => '',
@@ -462,58 +326,68 @@ class NumberFormatter extends CommonAbstract
     ];
 
     /**
+     * @var array Conversion set for Etruscan numerals.
+     */
+    private $Etruscan = [
+        '.' => true,
+        'UpperLimit' => 499,
+        'LowerLimit' => 1,
+        '0' => '',
+        '1' => '',
+        '2' => '',
+        '3' => '',
+        '4' => '',
+        '5' => '',
+        '6' => '',
+        '7' => '',
+        '8' => '',
+        '9' => '',
+        '^0+1' => '𐌠',
+        '^0+2' => '𐌠𐌠',
+        '^0+3' => '𐌠𐌠𐌠',
+        '^0+4' => '𐌠𐌠𐌠𐌠',
+        '^0+5' => '𐌡',
+        '^0+6' => '𐌡𐌠',
+        '^0+7' => '𐌡𐌠𐌠',
+        '^0+8' => '𐌡𐌠𐌠𐌠',
+        '^0+9' => '𐌡𐌠𐌠𐌠𐌠',
+        '^1+1' => '𐌢',
+        '^1+2' => '𐌢𐌢',
+        '^1+3' => '𐌢𐌢𐌢',
+        '^1+4' => '𐌢𐌢𐌢𐌢',
+        '^1+5' => '𐌣',
+        '^1+6' => '𐌣𐌢',
+        '^1+7' => '𐌣𐌢𐌢',
+        '^1+8' => '𐌣𐌢𐌢𐌢',
+        '^1+9' => '𐌣𐌢𐌢𐌢𐌢',
+        '^2+1' => '𐌟',
+        '^2+2' => '𐌟𐌟',
+        '^2+3' => '𐌟𐌟𐌟',
+        '^2+4' => '𐌟𐌟𐌟𐌟'
+    ];
+
+    /**
      * @var array Conversion set for Odia numerals.
      */
-    private $Odia = [
-        '0' => '୦',
-        '1' => '୧',
-        '2' => '୨',
-        '3' => '୩',
-        '4' => '୪',
-        '5' => '୫',
-        '6' => '୬',
-        '7' => '୭',
-        '8' => '୮',
-        '9' => '୯'
-    ];
+    private $Odia = ['0' => '୦', '1' => '୧', '2' => '୨', '3' => '୩', '4' => '୪', '5' => '୫', '6' => '୬', '7' => '୭', '8' => '୮', '9' => '୯'];
 
     /**
      * @var array Conversion set for Tibetan numerals.
      */
-    private $Tibetan = [
-        '0' => '༠',
-        '1' => '༡',
-        '2' => '༢',
-        '3' => '༣',
-        '4' => '༤',
-        '5' => '༥',
-        '6' => '༦',
-        '7' => '༧',
-        '8' => '༨',
-        '9' => '༩'
-    ];
+    private $Tibetan = ['0' => '༠', '1' => '༡', '2' => '༢', '3' => '༣', '4' => '༤', '5' => '༥', '6' => '༦', '7' => '༧', '8' => '༨', '9' => '༩'];
 
     /**
      * @var array Conversion set for Mongolian numerals.
      */
-    private $Mongolian = [
-        '0' => '᠐',
-        '1' => '᠑',
-        '2' => '᠒',
-        '3' => '᠓',
-        '4' => '᠔',
-        '5' => '᠕',
-        '6' => '᠖',
-        '7' => '᠗',
-        '8' => '᠘',
-        '9' => '᠙'
-    ];
+    private $Mongolian = ['0' => '᠐', '1' => '᠑', '2' => '᠒', '3' => '᠓', '4' => '᠔', '5' => '᠕', '6' => '᠖', '7' => '᠗', '8' => '᠘', '9' => '᠙'];
 
     /**
      * @var array Conversion set for Hebrew numerals (modern standard).
      */
     private $Hebrew = [
         '.' => true,
+        'UpperLimit' => 1.0E+16,
+        'LowerLimit' => 1,
         '+0' => '',
         '1' => 'א',
         '2' => 'ב',
@@ -572,6 +446,8 @@ class NumberFormatter extends CommonAbstract
      */
     private $Armenian = [
         '.' => true,
+        'UpperLimit' => 99999999,
+        'LowerLimit' => 1,
         '0' => '',
         '1' => '',
         '2' => '',
@@ -660,6 +536,7 @@ class NumberFormatter extends CommonAbstract
      * @var array Conversion set for standard simplified Chinese numerals.
      */
     private $ChineseSimplified = [
+        'UpperLimit' => 1.0E+48,
         '+0' => '',
         '-0' => '〇',
         '=0' => '〇',
@@ -674,40 +551,62 @@ class NumberFormatter extends CommonAbstract
         '9' => '九',
         '^1+1' => '十',
         '^1' => '十',
-        'Hundreds' => '百',
+        '^2' => '百',
         '^3' => '千',
         '^4' => '万',
+        '^4+0' => '万',
         '^5' => '十',
+        '^6' => '百',
         '^7' => '千',
         '^8' => '亿',
+        '^8+0' => '亿',
         '^9' => '十',
+        '^10' => '百',
         '^11' => '千',
         '^12' => '兆',
+        '^12+0' => '兆',
         '^13' => '十',
+        '^14' => '百',
         '^15' => '千',
         '^16' => '京',
+        '^16+0' => '京',
         '^17' => '十',
+        '^18' => '百',
         '^19' => '千',
         '^20' => '垓',
+        '^20+0' => '垓',
         '^21' => '十',
+        '^22' => '百',
         '^23' => '千',
         '^24' => '秭',
+        '^24+0' => '秭',
         '^25' => '十',
+        '^26' => '百',
         '^27' => '千',
         '^28' => '穰',
+        '^28+0' => '穰',
         '^29' => '十',
+        '^30' => '百',
         '^31' => '千',
         '^32' => '沟',
+        '^32+0' => '沟',
         '^33' => '十',
+        '^34' => '百',
         '^35' => '千',
         '^36' => '涧',
+        '^36+0' => '涧',
         '^37' => '十',
+        '^38' => '百',
         '^39' => '千',
         '^40' => '正',
+        '^40+0' => '正',
         '^41' => '十',
+        '^42' => '百',
         '^43' => '千',
         '^44' => '载',
+        '^44+0' => '载',
         '^45' => '十',
+        '^46' => '百',
         '^47' => '千'
     ];
 
@@ -715,6 +614,7 @@ class NumberFormatter extends CommonAbstract
      * @var array Conversion set for standard traditional Chinese numerals.
      */
     private $ChineseTraditional = [
+        'UpperLimit' => 1.0E+48,
         '+0' => '',
         '-0' => '零',
         '=0' => '零',
@@ -729,40 +629,62 @@ class NumberFormatter extends CommonAbstract
         '9' => '九',
         '^1+1' => '十',
         '^1' => '十',
-        'Hundreds' => '百',
+        '^2' => '百',
         '^3' => '千',
         '^4' => '萬',
+        '^4+0' => '萬',
         '^5' => '十',
+        '^6' => '百',
         '^7' => '千',
         '^8' => '億',
+        '^8+0' => '億',
         '^9' => '十',
+        '^10' => '百',
         '^11' => '千',
         '^12' => '兆',
+        '^12+0' => '兆',
         '^13' => '十',
+        '^14' => '百',
         '^15' => '千',
         '^16' => '京',
+        '^16+0' => '京',
         '^17' => '十',
+        '^18' => '百',
         '^19' => '千',
         '^20' => '垓',
+        '^20+0' => '垓',
         '^21' => '十',
+        '^22' => '百',
         '^23' => '千',
         '^24' => '秭',
+        '^24+0' => '秭',
         '^25' => '十',
+        '^26' => '百',
         '^27' => '千',
         '^28' => '穰',
+        '^28+0' => '穰',
         '^29' => '十',
+        '^30' => '百',
         '^31' => '千',
         '^32' => '溝',
+        '^32+0' => '溝',
         '^33' => '十',
+        '^34' => '百',
         '^35' => '千',
         '^36' => '澗',
+        '^36+0' => '澗',
         '^37' => '十',
+        '^38' => '百',
         '^39' => '千',
         '^40' => '正',
+        '^40+0' => '正',
         '^41' => '十',
+        '^42' => '百',
         '^43' => '千',
         '^44' => '載',
+        '^44+0' => '載',
         '^45' => '十',
+        '^46' => '百',
         '^47' => '千'
     ];
 
@@ -770,6 +692,7 @@ class NumberFormatter extends CommonAbstract
      * @var array Conversion set for financial simplified Chinese numerals.
      */
     private $ChineseSimplifiedFinancial = [
+        'UpperLimit' => 1.0E+48,
         '+0' => '',
         '-0' => '零',
         '=0' => '零',
@@ -784,40 +707,62 @@ class NumberFormatter extends CommonAbstract
         '9' => '玖',
         '^1+1' => '拾',
         '^1' => '拾',
-        'Hundreds' => '佰',
+        '^2' => '佰',
         '^3' => '仟',
         '^4' => '萬',
+        '^4+0' => '萬',
         '^5' => '拾',
+        '^6' => '佰',
         '^7' => '仟',
         '^8' => '億',
+        '^8+0' => '億',
         '^9' => '拾',
+        '^10' => '佰',
         '^11' => '仟',
         '^12' => '兆',
+        '^12+0' => '兆',
         '^13' => '拾',
+        '^14' => '佰',
         '^15' => '仟',
         '^16' => '京',
+        '^16+0' => '京',
         '^17' => '拾',
+        '^18' => '佰',
         '^19' => '仟',
         '^20' => '垓',
+        '^20+0' => '垓',
         '^21' => '拾',
+        '^22' => '佰',
         '^23' => '仟',
         '^24' => '秭',
+        '^24+0' => '秭',
         '^25' => '拾',
+        '^26' => '佰',
         '^27' => '仟',
         '^28' => '穰',
+        '^28+0' => '穰',
         '^29' => '拾',
+        '^30' => '佰',
         '^31' => '仟',
         '^32' => '沟',
+        '^32+0' => '沟',
         '^33' => '拾',
+        '^34' => '佰',
         '^35' => '仟',
         '^36' => '涧',
+        '^36+0' => '涧',
         '^37' => '拾',
+        '^38' => '佰',
         '^39' => '仟',
         '^40' => '正',
+        '^40+0' => '正',
         '^41' => '拾',
+        '^42' => '佰',
         '^43' => '仟',
         '^44' => '载',
+        '^44+0' => '载',
         '^45' => '拾',
+        '^46' => '佰',
         '^47' => '仟'
     ];
 
@@ -825,6 +770,7 @@ class NumberFormatter extends CommonAbstract
      * @var array Conversion set for financial traditional Chinese numerals.
      */
     private $ChineseTraditionalFinancial = [
+        'UpperLimit' => 1.0E+48,
         '+0' => '',
         '-0' => '零',
         '=0' => '零',
@@ -839,40 +785,62 @@ class NumberFormatter extends CommonAbstract
         '9' => '玖',
         '^1+1' => '拾',
         '^1' => '拾',
-        'Hundreds' => '佰',
+        '^2' => '佰',
         '^3' => '仟',
         '^4' => '萬',
+        '^4+0' => '萬',
         '^5' => '拾',
+        '^6' => '佰',
         '^7' => '仟',
         '^8' => '億',
+        '^8+0' => '億',
         '^9' => '拾',
+        '^10' => '佰',
         '^11' => '仟',
         '^12' => '兆',
+        '^12+0' => '兆',
         '^13' => '拾',
+        '^14' => '佰',
         '^15' => '仟',
         '^16' => '京',
+        '^16+0' => '京',
         '^17' => '拾',
+        '^18' => '佰',
         '^19' => '仟',
         '^20' => '垓',
+        '^20+0' => '垓',
         '^21' => '拾',
+        '^22' => '佰',
         '^23' => '仟',
         '^24' => '秭',
+        '^24+0' => '秭',
         '^25' => '拾',
+        '^26' => '佰',
         '^27' => '仟',
         '^28' => '穰',
+        '^28+0' => '穰',
         '^29' => '拾',
+        '^30' => '佰',
         '^31' => '仟',
         '^32' => '沟',
+        '^32+0' => '沟',
         '^33' => '拾',
+        '^34' => '佰',
         '^35' => '仟',
         '^36' => '涧',
+        '^36+0' => '涧',
         '^37' => '拾',
+        '^38' => '佰',
         '^39' => '仟',
         '^40' => '正',
+        '^40+0' => '正',
         '^41' => '拾',
+        '^42' => '佰',
         '^43' => '仟',
         '^44' => '载',
+        '^44+0' => '载',
         '^45' => '拾',
+        '^46' => '佰',
         '^47' => '仟'
     ];
 
@@ -931,18 +899,7 @@ class NumberFormatter extends CommonAbstract
     /**
      * @var array Conversion set for Ol Chiki numerals (used by Santali).
      */
-    private $OlChiki = [
-        '0' => '᱐',
-        '1' => '᱑',
-        '2' => '᱒',
-        '3' => '᱓',
-        '4' => '᱔',
-        '5' => '᱕',
-        '6' => '᱖',
-        '7' => '᱗',
-        '8' => '᱘',
-        '9' => '᱙'
-    ];
+    private $OlChiki = ['0' => '᱐', '1' => '᱑', '2' => '᱒', '3' => '᱓', '4' => '᱔', '5' => '᱕', '6' => '᱖', '7' => '᱗', '8' => '᱘', '9' => '᱙'];
 
     /**
      * @var array Conversion set for Kaktovik numerals.
@@ -975,6 +932,7 @@ class NumberFormatter extends CommonAbstract
      */
     private $Geez = [
         '.' => true,
+        'LowerLimit' => 1,
         '0' => '',
         'o1' => '፩',
         'o2' => '፪',
@@ -998,6 +956,138 @@ class NumberFormatter extends CommonAbstract
         'Hundreds+1' => '',
         'Myriads' => '፼',
         'Myriads+1' => ''
+    ];
+
+    /**
+     * @var array Conversion set for Aegean numerals.
+     */
+    private $Aegean = [
+        '.' => true,
+        'UpperLimit' => 99999,
+        'LowerLimit' => 1,
+        '0' => '',
+        '1' => '',
+        '2' => '',
+        '3' => '',
+        '4' => '',
+        '5' => '',
+        '6' => '',
+        '7' => '',
+        '8' => '',
+        '9' => '',
+        '^0+1' => '𐄇',
+        '^0+2' => '𐄈',
+        '^0+3' => '𐄉',
+        '^0+4' => '𐄊',
+        '^0+5' => '𐄋',
+        '^0+6' => '𐄌',
+        '^0+7' => '𐄍',
+        '^0+8' => '𐄎',
+        '^0+9' => '𐄏',
+        '^1+1' => '𐄐',
+        '^1+2' => '𐄑',
+        '^1+3' => '𐄒',
+        '^1+4' => '𐄓',
+        '^1+5' => '𐄔',
+        '^1+6' => '𐄕',
+        '^1+7' => '𐄖',
+        '^1+8' => '𐄗',
+        '^1+9' => '𐄘',
+        '^2+1' => '𐄙',
+        '^2+2' => '𐄚',
+        '^2+3' => '𐄛',
+        '^2+4' => '𐄜',
+        '^2+5' => '𐄝',
+        '^2+6' => '𐄞',
+        '^2+7' => '𐄟',
+        '^2+8' => '𐄠',
+        '^2+9' => '𐄡',
+        '^3+1' => '𐄢',
+        '^3+2' => '𐄣',
+        '^3+3' => '𐄤',
+        '^3+4' => '𐄥',
+        '^3+5' => '𐄦',
+        '^3+6' => '𐄧',
+        '^3+7' => '𐄨',
+        '^3+8' => '𐄩',
+        '^3+9' => '𐄪',
+        '^4+1' => '𐄫',
+        '^4+2' => '𐄬',
+        '^4+3' => '𐄭',
+        '^4+4' => '𐄮',
+        '^4+5' => '𐄯',
+        '^4+6' => '𐄰',
+        '^4+7' => '𐄱',
+        '^4+8' => '𐄲',
+        '^4+9' => '𐄳'
+    ];
+
+    /**
+     * @var array Conversion set for Osmanya numerals.
+     */
+    private $Osmanya = ['0' => '𐒠', '1' => '𐒡', '2' => '𐒢', '3' => '𐒣', '4' => '𐒤', '5' => '𐒥', '6' => '𐒦', '7' => '𐒧', '8' => '𐒨', '9' => '𐒩'];
+
+    /**
+     * @var array Conversion set for Hmong numerals.
+     */
+    private $Hmong = ['0' => '𖭐', '1' => '𖭑', '2' => '𖭒', '3' => '𖭓', '4' => '𖭔', '5' => '𖭕', '6' => '𖭖', '7' => '𖭗', '8' => '𖭘', '9' => '𖭙'];
+
+    /**
+     * @var array Conversion set for Adlam numerals.
+     */
+    private $Adlam = ['0' => '𞥐', '1' => '𞥑', '2' => '𞥒', '3' => '𞥓', '4' => '𞥔', '5' => '𞥕', '6' => '𞥖', '7' => '𞥗', '8' => '𞥘', '9' => '𞥙'];
+
+    /**
+     * @var array Conversion set for NKo numerals.
+     */
+    private $NKo = ['0' => '߀', '1' => '߁', '2' => '߂', '3' => '߃', '4' => '߄', '5' => '߅', '6' => '߆', '7' => '߇', '8' => '߈', '9' => '߉'];
+
+    /**
+     * @var array Conversion set for Malayalam numerals (modern/reformed).
+     */
+    private $Malayalam = ['0' => '൦', '1' => '൧', '2' => '൨', '3' => '൩', '4' => '൪', '5' => '൫', '6' => '൬', '7' => '൭', '8' => '൮', '9' => '൯'];
+
+    /**
+     * @var array Conversion set for Malayalam numerals (old/pre-reformation).
+     */
+    private $MalayalamOld = [
+        '.' => true,
+        'UpperLimit' => 1.0E+24,
+        'LowerLimit' => 1,
+        '+0' => '',
+        '1' => '',
+        '2' => '൨',
+        '3' => '൩',
+        '4' => '൪',
+        '5' => '൫',
+        '6' => '൬',
+        '7' => '൭',
+        '8' => '൮',
+        '9' => '൯',
+        '^0+1' => '൧',
+        '^1' => '൰',
+        '^2' => '൱',
+        '^3' => '൲',
+        '^4' => '൰൲',
+        '^5' => '൱൲',
+        '^6' => '൲൲',
+        '^7' => '൰൲൲',
+        '^8' => '൱൲൲',
+        '^9' => '൲൲൲',
+        '^10' => '൰൲൲൲',
+        '^11' => '൱൲൲൲',
+        '^12' => '൲൲൲൲',
+        '^13' => '൰൲൲൲൲',
+        '^14' => '൱൲൲൲൲',
+        '^15' => '൲൲൲൲൲',
+        '^16' => '൰൲൲൲൲൲',
+        '^17' => '൱൲൲൲൲൲',
+        '^18' => '൲൲൲൲൲൲',
+        '^19' => '൰൲൲൲൲൲൲',
+        '^20' => '൱൲൲൲൲൲൲',
+        '^21' => '൲൲൲൲൲൲൲',
+        '^22' => '൰൲൲൲൲൲൲൲',
+        '^23' => '൱൲൲൲൲൲൲൲'
     ];
 
     /**
@@ -1056,6 +1146,311 @@ class NumberFormatter extends CommonAbstract
         'x' => '33',
         'y' => '34',
         'z' => '35'
+    ];
+
+    /**
+     * @var array Lookup table for unformatting a number.
+     */
+    private $UnformatTable = [
+        '0' => ['٠', '۰', '০', '०', '૦', '੦', '೦', '౦', '၀', '០', '๐', '໐', '꧐', '୦', '༠', '᠐', '０', '᱐', '〇', '零', '𐒠', '𖭐', '𞥐', '߀', '൦', 'Z'],
+        '1' => ['١', '۱', '১', '१', '૧', '੧', '೧', '౧', '၁', '១', '๑', '໑', '꧑', '୧', '༡', '᠑', '１', '᱑', '一', '壹', '፩', '፲', '௧', '𐒡', '𖭑', '𞥑', '߁', '൧'],
+        '2' => ['٢', '۲', '২', '२', '૨', '੨', '೨', '౨', '၂', '២', '๒', '໒', '꧒', '୨', '༢', '᠒', '２', '᱒', '二', '贰', '貳', '፪', '፳', '௨', '𐒢', '𖭒', '𞥒', '߂', '൨'],
+        '3' => ['٣', '۳', '৩', '३', '૩', '੩', '೩', '౩', '၃', '៣', '๓', '໓', '꧓', '୩', '༣', '᠓', '３', '᱓', '三', '叁', '叄', '፫', '፴', '௩', '𐒣', '𖭓', '𞥓', '߃', '൩'],
+        '4' => ['٤', '۴', '৪', '४', '૪', '੪', '೪', '౪', '၄', '៤', '๔', '໔', '꧔', '୪', '༤', '᠔', '４', '᱔', '四', '肆', '፬', '፵', '௪', '𐒤', '𖭔', '𞥔', '߄', '൪'],
+        '5' => ['٥', '۵', '৫', '५', '૫', '੫', '೫', '౫', '၅', '៥', '๕', '໕', '꧕', '୫', '༥', '᠕', '５', '᱕', '五', '伍', '፭', '፶', '௫', '𐒥', '𖭕', '𞥕', '߅', '൫'],
+        '6' => ['٦', '۶', '৬', '६', '૬', '੬', '೬', '౬', '၆', '៦', '๖', '໖', '꧖', '୬', '༦', '᠖', '６', '᱖', '六', '陆', '陸', '፮', '፷', '௬', '𐒦', '𖭖', '𞥖', '߆', '൬'],
+        '7' => ['٧', '۷', '৭', '७', '૭', '੭', '೭', '౭', '၇', '៧', '๗', '໗', '꧗', '୭', '༧', '᠗', '７', '᱗', '七', '柒', '፯', '፸', '௭', '𐒧', '𖭗', '𞥗', '߇', '൭'],
+        '8' => ['٨', '۸', '৮', '८', '૮', '੮', '೮', '౮', '၈', '៨', '๘', '໘', '꧘', '୮', '༨', '᠘', '８', '᱘', '八', '捌', '፰', '፹', '௮', '𐒨', '𖭘', '𞥘', '߈', '൮'],
+        '9' => ['٩', '۹', '৯', '९', '૯', '੯', '೯', '౯', '၉', '៩', '๙', '໙', '꧙', '୯', '༩', '᠙', '９', '᱙', '九', '玖', '፱', '፺', '௯', '𐒩', '𖭙', '𞥙', '߉', '൯']
+    ];
+
+    /**
+     * @var array Precheck lookup table for unformatting a number.
+     */
+    private $UnformatTablePre = [
+        'I' => ['Ⅰ', 'ⅰ', '𐌠'],
+        'II' => ['Ⅱ', 'ⅱ'],
+        'III' => ['Ⅲ', 'ⅲ'],
+        'IV' => ['Ⅳ', 'ⅳ'],
+        'V' => ['Ⅴ', 'ⅴ', '𐌡'],
+        'VI' => ['Ⅵ', 'ⅵ', 'ↅ'],
+        'VII' => ['Ⅶ', 'ⅶ'],
+        'VIII' => ['Ⅷ', 'ⅷ'],
+        'IX' => ['Ⅸ', 'ⅸ'],
+        'X' => ['Ⅹ', 'ⅹ', '𐌢'],
+        'XI' => ['Ⅺ', 'ⅺ'],
+        'XII' => ['Ⅻ', 'ⅻ'],
+        'L' => ['Ⅼ', 'ⅼ', 'ↆ', '𐌣'],
+        'C' => ['Ⅽ', 'ⅽ', 'Ↄ', 'ↄ', '𐌟'],
+        'D' => ['Ⅾ', 'ⅾ'],
+        'M' => ['Ⅿ', 'ⅿ', 'ↀ'],
+        'v' => ['ↁ'],
+        'x' => ['ↂ'],
+        'l' => ['ↇ'],
+        'c' => ['ↈ']
+    ];
+
+    /**
+     * @var array Patterns for unformatting a number.
+     */
+    private $UnformatPattern = [
+        '~^(፻|፼)~' => '1\1',
+        '~(፻|፼)(?!፲|፳|፴|፵|፶|፷|፸|፹|፺|\d)~' => '\1Z',
+        '~(፻[\dZ]|፼[\dZ])(?!፩|፪|፫|፬|፭|፮|፯|፰|፱|\d)~' => '\1Z',
+        '~(፲|፳|፴|፵|፶|፷|፸|፹|፺)(?!፩|፪|፫|፬|፭|፮|፯|፰|፱)~' => '\1Z',
+        '~፻$~' => '00',
+        '~፼$~' => '0000'
+    ];
+
+    /**
+     * @var array Lookup table for unformatting a base-20 number.
+     */
+    private $UnformatTableKakMay = [
+        '0' => ['𝋀', '𝋠'],
+        '1' => ['𝋁', '𝋡'],
+        '2' => ['𝋂', '𝋢'],
+        '3' => ['𝋃', '𝋣'],
+        '4' => ['𝋄', '𝋤'],
+        '5' => ['𝋅', '𝋥'],
+        '6' => ['𝋆', '𝋦'],
+        '7' => ['𝋇', '𝋧'],
+        '8' => ['𝋈', '𝋨'],
+        '9' => ['𝋉', '𝋩'],
+        'a' => ['𝋊', '𝋪'],
+        'b' => ['𝋋', '𝋫'],
+        'c' => ['𝋌', '𝋬'],
+        'd' => ['𝋍', '𝋭'],
+        'e' => ['𝋎', '𝋮'],
+        'f' => ['𝋏', '𝋯'],
+        'g' => ['𝋐', '𝋰'],
+        'h' => ['𝋑', '𝋱'],
+        'i' => ['𝋒', '𝋲'],
+        'j' => ['𝋓', '𝋳']
+    ];
+
+    /**
+     * @var array Lookup table for unformatting a base-12 number.
+     */
+    private $UnformatTableDuoDec = ['a' => '↊', 'b' => '↋'];
+
+    /**
+     * @var array Lookup table for unformatting Roman numerals and similar systems.
+     */
+    private $UnformatRoman = ['m' => 1000000, 'd' => 500000, 'c' => 100000, 'l' => 50000, 'x' => 10000, 'v' => 5000, 'M' => 1000, 'D' => 500, 'C' => 100, 'L' => 50, 'X' => 10, 'V' => 5, 'I' => 1];
+
+    /**
+     * @var array Lookup table for unformatting Chinese numerals and similar systems.
+     */
+    private $UnformatChinese = [
+        '〡' => 1,
+        '一' => 1,
+        '壹' => 1,
+        '〢' => 2,
+        '二' => 2,
+        '兩' => 2,
+        '貳' => 2,
+        '贰' => 2,
+        '〣' => 3,
+        '三' => 3,
+        '叁' => 3,
+        '叄' => 3,
+        '〤' => 4,
+        '四' => 4,
+        '肆' => 4,
+        '〥' => 5,
+        '五' => 5,
+        '伍' => 5,
+        '〦' => 6,
+        '六' => 6,
+        '陆' => 6,
+        '陸' => 6,
+        '〧' => 7,
+        '七' => 7,
+        '柒' => 7,
+        '〨' => 8,
+        '八' => 8,
+        '捌' => 8,
+        '〩' => 9,
+        '九' => 9,
+        '玖' => 9,
+        '〸' => 10,
+        '十' => 10,
+        '拾' => 10,
+        '〹' => 20,
+        '〺' => 30,
+        '佰' => 100,
+        '百' => 100,
+        '仟' => 1000,
+        '千' => 1000,
+        '万' => 10000,
+        '萬' => 10000,
+        '亿' => 100000000,
+        '億' => 100000000,
+        '兆' => 1000000000000,
+        '京' => 10000000000000000,
+        '垓' => 100000000000000000000,
+        '秭' => 1.0E+24,
+        '穰' => 1.0E+28,
+        '沟' => 1.0E+32,
+        '涧' => 1.0E+36,
+        '正' => 1.0E+40,
+        '載' => 1.0E+44
+    ];
+
+    /**
+     * @var array Lookup table for unformatting Japanese numerals and similar systems.
+     */
+    private $UnformatJapanese = [
+        '一' => 1,
+        '二' => 2,
+        '三' => 3,
+        '四' => 4,
+        '五' => 5,
+        '六' => 6,
+        '七' => 7,
+        '八' => 8,
+        '九' => 9,
+        '十' => 10,
+        '百' => 100,
+        '千' => 1000,
+        '万' => 10000,
+        '億' => 100000000,
+        '兆' => 1000000000000,
+        '京' => 10000000000000000,
+        '垓' => 100000000000000000000,
+        '分' => 0.01,
+        '厘' => 0.001,
+        '毛' => 0.0001,
+        '糸' => 0.00001,
+        '忽' => 0.000001,
+        '微' => 0.0000001,
+        '繊' => 0.00000001,
+        '沙' => 0.000000001,
+        '塵' => 0.0000000001,
+        '埃' => 0.00000000001
+    ];
+
+    /**
+     * @var array Lookup table for unformatting Tamil numerals and similar systems.
+     */
+    private $UnformatTamil = [
+        '௧' => 1,
+        '൧' => 1,
+        '௨' => 2,
+        '൨' => 2,
+        '௩' => 3,
+        '൩' => 3,
+        '௪' => 4,
+        '൪' => 4,
+        '௫' => 5,
+        '൫' => 5,
+        '௬' => 6,
+        '൬' => 6,
+        '௭' => 7,
+        '൭' => 7,
+        '௮' => 8,
+        '൮' => 8,
+        '௯' => 9,
+        '൯' => 9,
+        '௰' => 10,
+        '൰' => 10,
+        '௱' => 100,
+        '൱' => 100,
+        '௲' => 1000,
+        '൲' => 1000
+    ];
+
+    /**
+     * @var array Lookup table for unformatting Armenian numerals and similar systems.
+     */
+    private $UnformatArmenian = [
+        'Ա' => 1,
+        'Բ' => 2,
+        'Գ' => 3,
+        'Դ' => 4,
+        'Ե' => 5,
+        'Զ' => 6,
+        'Է' => 7,
+        'Ը' => 8,
+        'Թ' => 9,
+        'Ժ' => 10,
+        'Ի' => 20,
+        'Լ' => 30,
+        'Խ' => 40,
+        'Ծ' => 50,
+        'Կ' => 60,
+        'Հ' => 70,
+        'Ձ' => 80,
+        'Ղ' => 90,
+        'Ճ' => 100,
+        'Մ' => 200,
+        'Յ' => 300,
+        'Ն' => 400,
+        'Շ' => 500,
+        'Ո' => 600,
+        'Չ' => 700,
+        'Պ' => 800,
+        'Ջ' => 900,
+        'Ռ' => 1000,
+        'Ս' => 2000,
+        'Վ' => 3000,
+        'Տ' => 4000,
+        'Ր' => 5000,
+        'Ց' => 6000,
+        'Ւ' => 7000,
+        'Փ' => 8000,
+        'Ք' => 9000
+    ];
+
+    /**
+     * @var array Lookup table for unformatting Aegean numerals and similar systems.
+     */
+    private $UnformatAegean = [
+        '𐄇' => 1,
+        '𐄈' => 2,
+        '𐄉' => 3,
+        '𐄊' => 4,
+        '𐄋' => 5,
+        '𐄌' => 6,
+        '𐄍' => 7,
+        '𐄎' => 8,
+        '𐄏' => 9,
+        '𐄐' => 10,
+        '𐄑' => 20,
+        '𐄒' => 30,
+        '𐄓' => 40,
+        '𐄔' => 50,
+        '𐄕' => 60,
+        '𐄖' => 70,
+        '𐄗' => 80,
+        '𐄘' => 90,
+        '𐄙' => 100,
+        '𐄚' => 200,
+        '𐄛' => 300,
+        '𐄜' => 400,
+        '𐄝' => 500,
+        '𐄞' => 600,
+        '𐄟' => 700,
+        '𐄠' => 800,
+        '𐄡' => 900,
+        '𐄢' => 1000,
+        '𐄣' => 2000,
+        '𐄤' => 3000,
+        '𐄥' => 4000,
+        '𐄦' => 5000,
+        '𐄧' => 6000,
+        '𐄨' => 7000,
+        '𐄩' => 8000,
+        '𐄪' => 9000,
+        '𐄫' => 10000,
+        '𐄬' => 20000,
+        '𐄭' => 30000,
+        '𐄮' => 40000,
+        '𐄯' => 50000,
+        '𐄰' => 60000,
+        '𐄱' => 70000,
+        '𐄲' => 80000,
+        '𐄳' => 90000
     ];
 
     /**
@@ -1153,7 +1548,7 @@ class NumberFormatter extends CommonAbstract
             $this->GroupOffset = -1;
             return;
         }
-        if ($Format === 'India-4' || $Format === 'Gurmukhi') {
+        if ($Format === 'India-4' || $Format === 'Gurmukhi' || $Format === 'Punjabi') {
             $this->ConversionSet = 'Gurmukhi';
             $this->GroupSize = 2;
             $this->GroupOffset = -1;
@@ -1171,12 +1566,16 @@ class NumberFormatter extends CommonAbstract
             $this->GroupOffset = -1;
             return;
         }
-        if ($Format === 'Thai-2') {
+        if ($Format === 'Thai-1') {
             $this->ConversionSet = 'Thai';
-            $this->GroupSeparator = '';
             return;
         }
-        $Format = explode('-', $Format);
+        if ($Format === 'Osmanya') {
+            $this->ConversionSet = 'Osmanya';
+            $this->GroupSeparator = ' ';
+            return;
+        }
+        $Format = \explode('-', $Format);
         if ($Format[0] === 'Arabic') {
             $this->ConversionSet = 'Eastern';
             $this->GroupSeparator = '';
@@ -1184,9 +1583,12 @@ class NumberFormatter extends CommonAbstract
             return;
         }
         if (
+            $Format[0] === 'Aegean' ||
             $Format[0] === 'Armenian' ||
+            $Format[0] === 'Etruscan' ||
             $Format[0] === 'Geez' ||
             $Format[0] === 'Hebrew' ||
+            $Format[0] === 'MalayalamOld' ||
             $Format[0] === 'Roman' ||
             $Format[0] === 'Tamil'
         ) {
@@ -1206,21 +1608,22 @@ class NumberFormatter extends CommonAbstract
             $this->GroupOffset = -1;
             return;
         }
-        if ($Format[0] === 'Burmese') {
-            $this->ConversionSet = 'Burmese';
-            $this->GroupSeparator = '';
-            return;
-        }
         if ($Format[0] === 'China') {
             $this->GroupSize = 4;
             return;
         }
         if (
+            $Format[0] === 'Adlam' ||
+            $Format[0] === 'Burmese' ||
             $Format[0] === 'Fullwidth' ||
+            $Format[0] === 'Hmong' ||
             $Format[0] === 'Javanese' ||
             $Format[0] === 'Lao' ||
+            $Format[0] === 'Malayalam' ||
             $Format[0] === 'Mongolian' ||
+            $Format[0] === 'NKo' ||
             $Format[0] === 'Odia' ||
+            $Format[0] === 'Thai' ||
             $Format[0] === 'Tibetan'
         ) {
             $this->ConversionSet = $Format[0];
@@ -1250,14 +1653,10 @@ class NumberFormatter extends CommonAbstract
             $this->DecimalSeparator = ',';
             return;
         }
-        if ($Format[0] === 'SDN' && isset($Format[1]) && property_exists($this, $Format[1])) {
+        if ($Format[0] === 'SDN' && isset($Format[1]) && \property_exists($this, $Format[1])) {
             $this->ConversionSet = $Format[1];
             $this->DecimalSeparator = ';';
             $this->Base = 12;
-            return;
-        }
-        if ($Format[0] === 'Thai') {
-            $this->ConversionSet = 'Thai';
             return;
         }
     }
@@ -1271,25 +1670,27 @@ class NumberFormatter extends CommonAbstract
      */
     public function format($Number, int $Decimals = 0): string
     {
-        if ($this->Base < 2 || $this->Base > 36) {
+        /** Guard. */
+        if ($this->Base < 2 || $this->Base > 36 || $this->limits($Number)) {
             return '';
         }
+
         $CSet = $this->{$this->ConversionSet};
-        $DecPos = strpos($Number, '.');
+        $DecPos = \strpos($Number, '.');
         if ($DecPos !== false) {
             if ($Decimals > 0 && $this->DecimalSeparator && empty($CSet['.'])) {
-                $Fraction = substr($Number, $DecPos + 1) ?: '';
-                $Len = strlen($Fraction);
+                $Fraction = \substr($Number, $DecPos + 1) ?: '';
+                $Len = \strlen($Fraction);
                 if ($Len > 0) {
                     $Fraction = $this->convertFraction($Fraction, 10, $this->Base, $Decimals);
-                    $Fraction = substr($Fraction, 0, $Decimals);
-                    $Len = strlen($Fraction);
+                    $Fraction = \substr($Fraction, 0, $Decimals);
+                    $Len = \strlen($Fraction);
                 }
                 if ($Len < $Decimals) {
-                    $Fraction .= str_repeat('0', $Decimals - $Len);
+                    $Fraction .= \str_repeat('0', $Decimals - $Len);
                 }
             }
-            $Number = (string)(int)substr($Number, 0, $DecPos);
+            $Number = (string)(int)\substr($Number, 0, $DecPos);
         } else {
             $Number = (string)(int)$Number;
         }
@@ -1300,7 +1701,7 @@ class NumberFormatter extends CommonAbstract
             $Formatted = $CSet['=' . $Number];
             $WholeLen = -1;
         } else {
-            $WholeLen = strlen($Number);
+            $WholeLen = \strlen($Number);
         }
         for ($OddEven = 'o', $Unit = 0, $Formatted = '', $ThouPos = $this->GroupOffset, $Pos = $WholeLen - 1; $Pos > -1; $Pos--, $Unit++, $OddEven = $OddEven === 'o' ? 'e' : 'o') {
             if ($ThouPos >= $this->GroupSize) {
@@ -1316,8 +1717,8 @@ class NumberFormatter extends CommonAbstract
                 $Myriads = ($Unit % 4) === 0;
                 $Hundreds = $Myriads === false && ($Unit % 2) === 0;
             }
-            $Key = substr($Number, $Pos, 1);
-            $Double = $Pos > 0 ? substr($Number, $Pos - 1, 1) . $Key : '';
+            $Key = \substr($Number, $Pos, 1);
+            $Double = $Pos > 0 ? \substr($Number, $Pos - 1, 1) . $Key : '';
             $Power = '';
             $Digit = '';
             if (isset($CSet['^' . $Unit . '+' . $Double])) {
@@ -1346,8 +1747,8 @@ class NumberFormatter extends CommonAbstract
         }
         if (isset($Fraction) && $Decimals && $this->DecimalSeparator && empty($CSet['.'])) {
             $Formatted .= $this->DecimalSeparator;
-            for ($Len = strlen($Fraction), $Pos = 0; $Pos < $Len; $Pos++) {
-                $Key = substr($Fraction, $Pos, 1);
+            for ($Len = \strlen($Fraction), $Pos = 0; $Pos < $Len; $Pos++) {
+                $Key = \substr($Fraction, $Pos, 1);
                 $Power = '';
                 $Digit = '';
                 if (isset($CSet['^-' . $Pos . '+' . $Key])) {
@@ -1367,8 +1768,8 @@ class NumberFormatter extends CommonAbstract
                 $Formatted .= $Digit . $Power;
             }
         }
-        if (($DecLen = strlen($this->DecimalSeparator)) && substr($Formatted, 0, $DecLen) === $this->DecimalSeparator) {
-            $Formatted = substr($Formatted, $DecLen);
+        if (($DecLen = \strlen($this->DecimalSeparator)) && \substr($Formatted, 0, $DecLen) === $this->DecimalSeparator) {
+            $Formatted = \substr($Formatted, $DecLen);
         }
         return $Formatted;
     }
@@ -1381,7 +1782,344 @@ class NumberFormatter extends CommonAbstract
      */
     public function getSetJSON(string $Set = ''): string
     {
-        return isset($this->{$Set}) ? json_encode($this->{$Set}) : '[]';
+        return isset($this->{$Set}) ? \json_encode($this->{$Set}) : '[]';
+    }
+
+    /**
+     * Unformats the formatted number according to predefined patterns and lookup
+     * tables. Warning: Doesn't work for ALL formats (..yet).
+     *
+     * @param string $Number The number to unformat.
+     * @param string $DecSep The decimal separator to look for. When specified,
+     *      will attempt to unformat fractions. When not specified, won't.
+     * @param int $MinBase The minimum base to interpret from the source number.
+     * @return string The unformatted number (returned as a string rather than as
+     *      an integer or a float in order to retain decimal precision).
+     */
+    public function unformat(string $Number, string $DecSep = '', int $MinBase = 10): string
+    {
+        /** Return early if supplied an empty number. */
+        if ($Number === '') {
+            return '0';
+        }
+
+        /** Guard for base_convert's minimum and maximum range. */
+        if ($MinBase < 2) {
+            $MinBase = 2;
+        } elseif ($MinBase > 35) {
+            $MinBase = 35;
+        }
+
+        /** Auto-populate SDN separator when format matches. */
+        if ($MinBase <= 12 && \preg_match('~^((?:[\dEX]|↊|↋)+,)+(?:[\dEX]|↊|↋)+(;(?:[\dEX]|↊|↋)+)+$~', $Number)) {
+            $MinBase = 12;
+            $DecSep = ';';
+        }
+
+        /** Dwiggins check. */
+        if ($MinBase === 12) {
+            $Number = \str_replace(['X', 'E'], ['a', 'b'], $Number);
+        }
+
+        /** Other pre-checks. */
+        if (\preg_match('~\D~', $Number)) {
+            foreach ($this->UnformatTablePre as $Replacement => $Lookup) {
+                $Number = \str_replace($Lookup, $Replacement, $Number);
+            }
+        }
+
+        /** Roman check. */
+        if ($MinBase === 10 && \preg_match('~[MDCLXVImdclxvi]|̅~', $Number) && !\preg_match('~[^MDCLXVImdclxvi̅]|\xCC(?:[^\x85]|$)|(?:^|[^\xCC])\x85~', $Number)) {
+            $Number = \str_replace(['M̅', 'D̅', 'C̅', 'L̅', 'X̅', 'V̅', 'I̅'], ['m', 'd', 'c', 'l', 'x', 'v', 'M'], $Number);
+            $Len = \strlen($Number);
+            $Out = 0;
+            for ($Iter = 0; $Iter < $Len; $Iter++) {
+                $Unit = $this->UnformatRoman[\substr($Number, $Iter, 1)] ?? 0;
+                $Next = $this->UnformatRoman[\substr($Number, $Iter + 1, 1)] ?? 0;
+                $Out = $Next !== 0 && $Unit < $Next ? $Out - $Unit : $Out + $Unit;
+            }
+            return (string)$Out;
+        }
+
+        /** Chinese check. */
+        if (
+            \preg_match('~^(?:...)*(?:〡|一|壹|〢|二|兩|貳|贰|〣|三|叁|叄|〤|四|肆|〥|五|伍|〦|六|陆|陸|〧|七|柒|〨|八|捌|〩|九|玖|〸|十|拾|〹|〺|佰|百|仟|千|万|萬|亿|億|兆|京|垓|秭|穰|沟|涧|正|載)~', $Number) &&
+            !\preg_match('~^(?:...)*(?:分|厘|毛|糸|忽|微|繊|沙|塵|埃)~', $Number)
+        ) {
+            $Len = \strlen($Number);
+            if ($Len % 3 === 0) {
+                $Out = 0;
+                $Stack = 0;
+                $Queue = 1;
+                $DecPassed = false;
+                for ($Iter = 0; $Iter < $Len; $Iter += 3) {
+                    $Unit = \substr($Number, $Iter, 3);
+                    if ($Unit === '点' || $Unit === '點') {
+                        $Out += $Stack;
+                        if ($Out >= PHP_INT_MAX) {
+                            break;
+                        }
+                        $DecPassed = true;
+                        $Out .= '.';
+                        continue;
+                    }
+                    $Unit = $this->UnformatChinese[$Unit] ?? 0;
+                    if ($DecPassed) {
+                        $Out .= $Unit;
+                        continue;
+                    }
+                    $Queue *= $Unit;
+                    if ($Queue >= 10000) {
+                        $Stack *= $Unit;
+                        $Out += $Queue + $Stack;
+                        $Queue = 1;
+                        $Stack = 0;
+                        continue;
+                    }
+                    $Next = $this->UnformatChinese[\substr($Number, $Iter + 3, 3)] ?? 0;
+                    if ($Next < 10) {
+                        $Stack += $Queue;
+                        $Queue = 1;
+                    }
+                }
+                if (!$DecPassed) {
+                    $Out += $Stack;
+                }
+                return $DecPassed ? \preg_replace('~\.*0*$~', '', $Out) : (string)$Out;
+            }
+        }
+
+        /** Japanese check. */
+        if (
+            \preg_match('~^(?:...)*(?:一|二|三|四|五|六|七|八|九|十|百|千|万|億|兆|京|垓|分|厘|毛|糸|忽|微|繊|沙|塵|埃)~', $Number) &&
+            !\preg_match('~^(?:...)*(?:〡|壹|〢|兩|貳|贰|〣|叁|叄|〤|肆|〥|伍|〦|陆|陸|〧|柒|〨|捌|〩|玖|佰|〸|拾|〹|〺|仟|萬|亿|秭|穰|沟|涧|正|載)~', $Number)
+        ) {
+            $Len = \strlen($Number);
+            if ($Len % 3 === 0) {
+                $Out = 0;
+                $Queue = 1;
+                $Prev = null;
+                for ($Iter = 0; $Iter < $Len; $Iter += 3) {
+                    $Unit = $this->UnformatJapanese[\substr($Number, $Iter, 3)] ?? 0;
+                    $Queue *= $Unit;
+                    if ($Prev === 0) {
+                        $Queue *= 0.1;
+                    }
+                    $Next = $this->UnformatJapanese[\substr($Number, $Iter + 3, 3)] ?? 0;
+                    if (($Next >= 1 && $Next < 10) || $Next === 0 || $Queue < 1) {
+                        $Out += $Queue;
+                        $Queue = 1;
+                    }
+                    $Prev = $Unit;
+                }
+                return (string)$Out;
+            }
+        }
+
+        /** Tamil and Old Malayalam check. */
+        if (\preg_match('~^(?:...)*(?:௧|௨|௩|௪|௫|௬|௭|௮|௯|௰|௱|௲|൰|൱|൲)~', $Number)) {
+            $Len = \strlen($Number);
+            if ($Len % 3 === 0) {
+                $Out = 0;
+                $Queue = 1;
+                for ($Iter = 0; $Iter < $Len; $Iter += 3) {
+                    $Unit = $this->UnformatTamil[\substr($Number, $Iter, 3)] ?? 0;
+                    $Queue *= $Unit;
+                    $Next = $this->UnformatTamil[\substr($Number, $Iter + 3, 3)] ?? 0;
+                    if ($Next < 10) {
+                        $Out += $Queue;
+                        $Queue = 1;
+                        if ($Next === 0) {
+                            break;
+                        }
+                    }
+                }
+                return (string)$Out;
+            }
+        }
+
+        /** Armenian check. */
+        if (\preg_match('~^(?:..)*(?:Ա|Բ|Գ|Դ|Ե|Զ|Է|Ը|Թ|Ժ|Ի|Լ|Խ|Ծ|Կ|Հ|Ձ|Ղ|Ճ|Մ|Յ|Ն|Շ|Ո|Չ|Պ|Ջ|Ռ|Ս|Վ|Տ|Ր|Ց|Ւ|Փ|Ք)~', $Number)) {
+            $Len = \strlen($Number);
+            if ($Len % 2 === 0) {
+                $Out = 0;
+                for ($Iter = 0; $Iter < $Len; $Iter += 2) {
+                    $Unit = $this->UnformatArmenian[\substr($Number, $Iter, 2)] ?? 0;
+                    if ($Unit === 0) {
+                        continue;
+                    }
+                    $Next = \substr($Number, $Iter + 2, 2);
+                    if ($Next === '̅') {
+                        $Unit *= 10000;
+                    }
+                    $Out += $Unit;
+                }
+                return (string)$Out;
+            }
+        }
+
+        /** Aegean check. */
+        if (\preg_match('~^(?:....)*\xF0\x90\x84[\x87-\xB3]~', $Number)) {
+            $Len = \strlen($Number);
+            if ($Len % 4 === 0) {
+                $Out = 0;
+                for ($Iter = 0; $Iter < $Len; $Iter += 4) {
+                    $Unit = $this->UnformatAegean[\substr($Number, $Iter, 4)] ?? 0;
+                    if ($Unit === 0) {
+                        continue;
+                    }
+                    $Out += $Unit;
+                }
+                return (string)$Out;
+            }
+        }
+
+        /** Fractions. */
+        if ($DecSep !== '') {
+            if (($DSPos = \strrpos($Number, $DecSep)) !== false) {
+                $Fraction = \substr($Number, $DSPos + \strlen($DecSep));
+                $Number = \substr($Number, 0, $DSPos);
+            } else {
+                $Fraction = '';
+            }
+            if (\preg_match('~\D~', $Fraction)) {
+                foreach ($this->UnformatTable as $Replacement => $Lookup) {
+                    $Fraction = \str_replace($Lookup, $Replacement, $Fraction);
+                }
+                $KakMay = $Fraction;
+                foreach ($this->UnformatTableKakMay as $Replacement => $Lookup) {
+                    $KakMay = \str_replace($Lookup, $Replacement, $KakMay);
+                }
+                if ($KakMay !== $Fraction) {
+                    if ($MinBase < 20) {
+                        $MinBase = 20;
+                    }
+                    $Fraction = $KakMay;
+                }
+                $DuoDec = $Fraction;
+                foreach ($this->UnformatTableDuoDec as $Replacement => $Lookup) {
+                    $DuoDec = \str_replace($Lookup, $Replacement, $DuoDec);
+                }
+                if ($DuoDec !== $Fraction) {
+                    if ($MinBase < 12) {
+                        $MinBase = 12;
+                    }
+                    $Fraction = $DuoDec;
+                }
+                for ($Base = $MinBase; $Base < 36; $Base++) {
+                    if (\strpos($Fraction, $this->Symbols[$Base]) !== false) {
+                        $MinBase = $Base;
+                    }
+                }
+            }
+            $Fraction = \preg_replace('~0+$~', '', $Fraction);
+        } else {
+            $Fraction = '';
+        }
+
+        /** Whole numbers. */
+        if (\preg_match('~\D~', $Number)) {
+            foreach ($this->UnformatPattern as $Pattern => $Replacement) {
+                $Number = \preg_replace($Pattern, $Replacement, $Number);
+            }
+            foreach ($this->UnformatTable as $Replacement => $Lookup) {
+                $Number = \str_replace($Lookup, $Replacement, $Number);
+            }
+            $KakMay = $Number;
+            foreach ($this->UnformatTableKakMay as $Replacement => $Lookup) {
+                $KakMay = \str_replace($Lookup, $Replacement, $KakMay);
+            }
+            if ($KakMay !== $Number) {
+                if ($MinBase < 20) {
+                    $MinBase = 20;
+                }
+                $Number = $KakMay;
+            }
+            $DuoDec = $Number;
+            foreach ($this->UnformatTableDuoDec as $Replacement => $Lookup) {
+                $DuoDec = \str_replace($Lookup, $Replacement, $DuoDec);
+            }
+            if ($DuoDec !== $Number) {
+                if ($MinBase < 12) {
+                    $MinBase = 12;
+                }
+                $Number = $DuoDec;
+            }
+            for ($Base = $MinBase; $Base < 36; $Base++) {
+                if (\strpos($Number, $this->Symbols[$Base]) !== false) {
+                    $MinBase = $Base;
+                }
+            }
+            $Number = \preg_replace('~^0+~', '', $Number);
+        }
+
+        /** Strip unwanted bytes and convert base if necessary. */
+        if ($MinBase === 10) {
+            if ($Fraction !== '') {
+                $Fraction = \preg_replace('~\D~', '', $Fraction);
+            }
+            if ($Number !== '') {
+                $Number = \preg_replace('~\D~', '', $Number);
+            }
+        } elseif ($MinBase > 10) {
+            $Range = $MinBase === 11 ? 'a' : 'a-' . $this->Symbols[$MinBase];
+            if ($Fraction !== '') {
+                $Fraction = $this->convertFraction(\preg_replace('~[^\d' . $Range . ']~', '', $Fraction), $MinBase, 10, 50);
+            }
+            if ($Number !== '') {
+                $Number = base_convert(\preg_replace('~[^\d' . $Range . ']~', '', $Number), $MinBase, 10);
+            }
+        } elseif ($MinBase < 10) {
+            if ($Fraction !== '') {
+                $Fraction = $this->convertFraction($Fraction, $MinBase, 10, 50);
+            }
+            if ($Number !== '') {
+                $Number = base_convert($Number, $MinBase, 10);
+            }
+        }
+
+        if ($Fraction === '') {
+            return $Number === '' ? '0' : $Number;
+        }
+        return $Number === '' ? '0.' . $Fraction : $Number . '.' . $Fraction;
+    }
+
+    /**
+     * Guards for the upper and lower limits of the current conversion set.
+     *
+     * @param mixed $Number The number to check.
+     * @return bool True when outside the upper or lower limits.
+     */
+    public function limits($Number): bool
+    {
+        /** Can't check non-numeric values; Assume as okay. */
+        if (!\is_numeric($Number)) {
+            return false;
+        }
+
+        $CSet = $this->{$this->ConversionSet};
+
+        /** Upper limit guard. */
+        if (isset($CSet['UpperLimit'])) {
+            if (\is_float($CSet['UpperLimit']) && PHP_INT_MAX > $CSet['UpperLimit']) {
+                $CSet['UpperLimit'] = (int)$CSet['UpperLimit'];
+            }
+            if ($Number > $CSet['UpperLimit']) {
+                return true;
+            }
+        }
+
+        /** Lower limit guard. */
+        if (isset($CSet['LowerLimit'])) {
+            if (\is_float($CSet['LowerLimit']) && PHP_INT_MIN < $CSet['LowerLimit']) {
+                $CSet['LowerLimit'] = (int)$CSet['LowerLimit'];
+            }
+            if ($Number < $CSet['LowerLimit']) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -1398,19 +2136,19 @@ class NumberFormatter extends CommonAbstract
         if ($From < 2 || $To < 2 || $From > 36 || $To > 36 || $Limit < 1) {
             return '';
         }
-        $FracLen = strlen($Fraction);
+        $FracLen = \strlen($Fraction);
         if ($From === $To || $FracLen < 1) {
             return $Fraction;
         }
-        $Fraction = rtrim($Fraction, '0');
+        $Fraction = \rtrim($Fraction, '0');
         if ($From !== 10) {
             $PreFloat = [];
             for ($Index = 0; $Index < $FracLen; $Index++) {
-                $PreFloat[$Index] = substr($Fraction, $Index, 1);
+                $PreFloat[$Index] = \substr($Fraction, $Index, 1);
                 if (isset($this->Symbols[$PreFloat[$Index]])) {
                     $PreFloat[$Index] = $this->Symbols[$PreFloat[$Index]];
                 }
-                $PreFloat[$Index] = ($PreFloat[$Index] / $From) * 10;
+                $PreFloat[$Index] = ((int)$PreFloat[$Index] / $From) * 10;
                 while ($PreFloat[$Index] >= 10) {
                     $Lookback = $Index;
                     while ($PreFloat[$Lookback] >= 10) {
@@ -1422,7 +2160,7 @@ class NumberFormatter extends CommonAbstract
                     }
                 }
             }
-            $Float = implode('', $PreFloat);
+            $Float = \implode('', $PreFloat);
         }
         $Float = (float)('0.' . $Fraction);
         $Sum = 0;
@@ -1430,7 +2168,7 @@ class NumberFormatter extends CommonAbstract
         while ($Degree < $this->MaxDegrees) {
             $Sum += $Float;
             $Degree++;
-            if ($Sum > 0 && strpos($Sum, '.') === false) {
+            if ($Sum > 0 && \strpos($Sum, '.') === false) {
                 break;
             }
         }
@@ -1439,17 +2177,17 @@ class NumberFormatter extends CommonAbstract
         $Arr = [];
         $Index = 0;
         while ($Try > 0 && $Index < $Limit) {
-            $Digit = floor($Try);
+            $Digit = \floor($Try);
             $Try = ($Try - $Digit) * $To;
             $Arr[$Index] = $Digit;
             if (isset($this->Symbols[$Arr[$Index]])) {
                 $Arr[$Index] = $this->Symbols[$Arr[$Index]];
             }
-            if (strlen($Arr[$Index]) > 1) {
+            if (\strlen($Arr[$Index]) > 1) {
                 $Arr[$Index] = 0;
             }
             $Index++;
         }
-        return implode('', $Arr);
+        return \implode('', $Arr);
     }
 }

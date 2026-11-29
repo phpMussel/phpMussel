@@ -8,9 +8,11 @@ about SemVer, please refer to:
 Detailed version release guidelines for phpMussel can be found at:
 - https://github.com/phpMussel/.github/blob/master/CONTRIBUTING.md
 
-=== Changes made since last versioned release ===
+=== Version/Release 2.4.7 ===
+POST-EOL SECURITY RELEASE.
 
-(none)
+Caleb M (Maikuolan),
+November 29, 2026.
 
 === Version/Release 2.4.6 ===
 POST-EOL PATCH ROUNDUP.

@@ -7,16 +7,13 @@
 # License: GNU/GPLv2
 # @see LICENSE.txt
 #
-# This file: Alternative channels data for failed curl requests (last modified: 2020.10.26).
+# This file: Alternative channels data for failed curl requests (last modified: 2025.03.28).
 ##/
 
 Triggers:
  GitHub: "https://raw.githubusercontent.com/"
  VirusTotal_HTTPS: "https://www.virustotal.com/vtapi"
 GitHub:
- v1 components:
-  GitHub: "https://raw.githubusercontent.com/phpMussel/phpMussel/v1/vault/"
-  BitBucket: "https://bitbucket.org/Maikuolan/phpmussel/raw/v1/vault/"
  v2 components:
   GitHub: "https://raw.githubusercontent.com/phpMussel/phpMussel/v2/vault/"
   BitBucket: "https://bitbucket.org/Maikuolan/phpmussel/raw/v2/vault/"
@@ -26,9 +23,6 @@ GitHub:
  Themes:
   GitHub: "https://raw.githubusercontent.com/phpMussel/themes/master/FE/"
   BitBucket: "https://bitbucket.org/Maikuolan/phpmussel-themes/raw/master/FE/"
- Signatures:
-  GitHub: "https://raw.githubusercontent.com/phpMussel/Signatures/master/"
-  BitBucket: "https://bitbucket.org/Maikuolan/phpmussel-signatures/raw/master/"
  Charts:
   GitHub: "https://raw.githubusercontent.com/Maikuolan/Compatibility-Charts/"
   BitBucket: "https://bitbucket.org/Maikuolan/compatibility-charts/raw/"
