@@ -14,11 +14,11 @@
     "require": {
         "php": ">=7.2.0",
         "maikuolan/common": "^2.16.2",
-        "phpmussel/core": "^3.8.0",
-        "phpmussel/frontend": "^3.8.1",
+        "phpmussel/core": "^3.9",
+        "phpmussel/frontend": "^3.9",
         "phpmussel/cli": "^3.6.1",
         "phpmussel/web": "^3.6.2",
-        "phpmussel/phpmailer": "^3.1.17",
+        "phpmussel/phpmailer": "^3.2",
         "ext-pcre": "*"
     },
     "replace": {
